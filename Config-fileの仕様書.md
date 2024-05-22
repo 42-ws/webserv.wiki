@@ -40,15 +40,23 @@ server {
 
 - - -
 
-## シンプルディレクティブの詳細
-### listen
+## ディレクティブの詳細
+### シンプルディレクティブ
+#### listen
 **Syntax:**  `listen address[:port] [default_server]`
 
 **Default:**  `listen *:80 \| *:8000;`
 
 **Context:**  server
+
+##### default_serverとは
+以下の条件が一致した場合、一番初めに定義したserver contextの振る舞いをdefault_serverと呼ぶ。また明示的にdefault_serverを定義することも可能。その場合は明示的に定義したserver contextをdefault_serverとする。
+- 複数のserver contextの内一つ以上がクライアントから送られてきたリクエストのポート番号と一致してる場合
+- 複数のserver contextの内どれもクライアントから送られてきたリクエストのHOST名と一致しない場合（server contextはserver_name)
+> In this configuration nginx tests only the request’s header field “Host” to determine which server the request should be routed to. If its value does not match any server name, or the request does not contain this header field at all, then nginx will route the request to the default server for this port. In the configuration above, the default server is the first one — which is nginx’s standard default behaviour. It can also be set explicitly which server should be default, with the default_server parameter in the [listen](https://nginx.org/en/docs/http/ngx_http_core_module.html#listen) directive:
+
 - - -  
-### server_name
+#### server_name
 **Syntax:**  `server_name name ...;`
 
 **Default:**  `server_name "";`
@@ -56,6 +64,12 @@ server {
 **Context:**  server
 - - -  
 
+
+### ブロックディレクティブ
+#### server
+> Sets configuration for a virtual server
+
+https://nginx.org/en/docs/http/request_processing.html
 
 ### 参考文献
 #### nginxのディレクティブの基本的なルール
