@@ -10,6 +10,8 @@
 listen :80;
 ```
 
+- - -
+
 ### ブロックディレクティブ
 #### 定義　特定の役割を持ったシンプルディレクティブの構造体
 #### 文法　_name {simple directive | block directive(条件あり) }_
@@ -34,6 +36,8 @@ server {
 server {
 }
 ```
+
+- - -
 
 ## ディレクティブの詳細
 ### listen
