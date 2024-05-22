@@ -20,7 +20,7 @@ listen :80;
   - server: 複数定義可
   - location: 複数定義可
   - limit_expect: 複数定義可
-- simple directiveは
+- [シンプルディレクティブ](https://github.com/s1-haya/webserv/wiki/Config-file%E3%81%AE%E4%BB%95%E6%A7%98%E6%9B%B8/_edit#%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%86%E3%82%A3%E3%83%96%E3%81%AE%E8%A9%B3%E7%B4%B0)はcontextによって{}を囲むことができるかどうか変わる
 - serverはlocationを囲むことができ、locationはlimit_expectを囲むことができる。
 #### 例
 ```
