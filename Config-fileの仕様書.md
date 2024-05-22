@@ -14,12 +14,13 @@ listen :80;
 
 ### ブロックディレクティブ
 #### 定義　特定の役割を持ったシンプルディレクティブの構造体
-#### 文法　_name {simple directive | block directive(条件あり) }_
+#### 文法　_context {simple directive | block directive(条件あり) }_
 - '{' で始まり、'}'で終わる
-- name　は以下の3つの内どれかを指す。
+- context　は以下の3つの内どれかを指す。
   - server: 複数定義可
   - location: 複数定義可
   - limit_expect: 複数定義可
+- simple directiveは
 - serverはlocationを囲むことができ、locationはlimit_expectを囲むことができる。
 #### 例
 ```
@@ -39,7 +40,7 @@ server {
 
 - - -
 
-## ディレクティブの詳細
+## シンプルディレクティブの詳細
 ### listen
 **Syntax:**  `listen address[:port] [default_server]`
 
