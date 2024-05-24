@@ -40,42 +40,137 @@ server {
 
 - - -
 
-## ディレクティブの詳細
-### シンプルディレクティブ
-#### listen
+## シンプルディレクティブの詳細
+### listen
 **Syntax:**  `listen address[:port] [default_server]`
 
 **Default:**  `listen *:80 \| *:8000;`
 
 **Context:**  server
+> Sets the address and port for IP on which the server will accept requests. Both address and port, or only address or only port can be specified. If only address is given, the port 80 is used. If the directive is not present then either *:80 is used if nginx runs with the superuser privileges, or *:8000 otherwise.
 
-##### default_serverとは
-以下の条件が一致した場合、一番初めに定義したserver contextの振る舞いをdefault_serverと呼ぶ。また明示的にdefault_serverを定義することも可能。その場合は明示的に定義したserver contextをdefault_serverとする。
-- 複数のserver contextの内一つ以上がクライアントから送られてきたリクエストのポート番号と一致してる場合
-- 複数のserver contextの内どれもクライアントから送られてきたリクエストのHOST名と一致しない場合（server contextはserver_name)
-> In this configuration nginx tests only the request’s header field “Host” to determine which server the request should be routed to. If its value does not match any server name, or the request does not contain this header field at all, then nginx will route the request to the default server for this port. In the configuration above, the default server is the first one — which is nginx’s standard default behaviour. It can also be set explicitly which server should be default, with the default_server parameter in the [listen](https://nginx.org/en/docs/http/ngx_http_core_module.html#listen) directive:
-
+> The default_server parameter, if present, will cause the server to become the default server for the specified address:port pair. If none of the directives have the default_server parameter then the first server with the address:port pair will be the default server for this pair.
 - - -  
-#### server_name
+### server_name
 **Syntax:**  `server_name name ...;`
 
 **Default:**  `server_name "";`
 
 **Context:**  server
+
+> Sets names of a virtual server
 - - -  
 
+### error_page
+**Syntax:**  `error_page code ... [=[response]] uri;`
 
-### ブロックディレクティブ
-#### server
-> Sets configuration for a virtual server
+**Default:** 
 
-https://nginx.org/en/docs/http/request_processing.html
+**Context:**  server location, if in location
 
-### 参考文献
-#### nginxのディレクティブの基本的なルール
+- - -
+
+### client_max_body_size
+**Syntax:** `client_max_body_size size;`
+
+**Default:** `client_max_body_size 1m;`
+
+**Context:** server location
+
+> Sets the maximum allowed size of the client request body. If the size in a request exceeds the configured value, the 413 (Request Entity Too Large) error is returned to the client. Please be aware that browsers cannot correctly display this error. Setting size to 0 disables checking of client request body size.
+
+- - -
+
+### return
+**Syntax:** `return code [text];`
+`return code URL;`
+`return URL;`
+
+**Default:**
+
+**Context:** server location if
+
+> Stops processing and returns the specified code to a client. The non-standard code 444 closes a connection without sending a response header. Starting from version 0.8.42, it is possible to specify either a redirect URL (for codes 301, 302, 303, 307, and 308) or the response body text (for other codes). A response body text and redirect URL can contain variables. As a special case, a redirect URL can be specified as a URI local to this server, in which case the full redirect URL is formed according to the request scheme ($scheme) and the [server_name_in_redirect](https://nginx.org/en/docs/http/ngx_http_core_module.html#server_name_in_redirect) and [port_in_redirect](https://nginx.org/en/docs/http/ngx_http_core_module.html#port_in_redirect) directives.
+> In addition, a URL for temporary redirect with the code 302 can be specified as the sole parameter. Such a parameter should start with the “http://”, “https://”, or “$scheme” string. A URL can contain variables.
+
+- - -
+
+### root
+**Syntax:** `root path;`
+
+**Default:** `root html;`
+
+**Context** server, location, if in location
+
+> Sets the root directory for requests.
+
+> The path value can contain variables, except $document_root and $realpath_root. A path to the file is constructed by merely adding a URI to the value of the root directive. If a URI has to be modified, the [alias](https://nginx.org/en/docs/http/ngx_http_core_module.html#alias) directive should be used.
+
+- - -
+
+### autoindex
+**Syntax:** `autoindex on \| off;`
+
+**Default:** `autoindex off;`
+
+**Context** server, location
+
+> Enables or disables the directory listing output.
+
+- - -
+
+### allow
+**Syntax:** `allow address | all;`
+
+**Default:**
+
+**Context:** limit_expect
+
+> Allows access for the specified network or address
+
+- - -
+
+### deny
+**Syntax:** `deny address | all;`
+
+**Default:**
+
+**Context:** limit_expect
+
+> Denies access for the specified network or address
+
+- - -
+
+## ブロックディレクティブの詳細
+
+### server
+
+
+
+> Sets configuration for a virtual server. There is no clear separation between IP-based (based on the IP address) and name-based (based on the “Host” request header field) virtual servers. Instead, the [listen](https://nginx.org/en/docs/http/ngx_http_core_module.html#listen) directives describe all addresses and ports that should accept connections for the server, and the [server_name](https://nginx.org/en/docs/http/ngx_http_core_module.html#server_name) directive lists all server names. Example configurations are provided in the “[How nginx processes a request](https://nginx.org/en/docs/http/request_processing.html)” document.
+
+- - -
+
+### location
+
+> Sets configuration depending on a request URI.
+
+- - -
+
+### limit_except
+**Syntax:** `limit_except method ... { ... }`
+
+**Context:** location
+
+> The method parameter can be one of the following: GET, POST, DELETE.
+
+- - -
+
+## 参考文献
+### nginxのディレクティブの基本的なルール
 
 https://nginx.org/en/docs/beginners_guide.html#conf_structure
 
-#### nginxの各ディレクティブの詳細
+### nginxの各ディレクティブの詳細
 
 https://nginx.org/en/docs/http/ngx_http_core_module.html
