@@ -103,10 +103,12 @@ server {
 > Sets the root directory for requests.
 
 >  Defines a replacement for the specified location. For example, with the following configuration
-    location /i/ {
-        alias /data/w3/images/;
-    }
-on request of “/i/top.gif”, the file /data/w3/images/top.gif will be sent. 
+```
+location /i/ {
+    alias /data/w3/images/;
+}
+```
+>on request of “/i/top.gif”, the file /data/w3/images/top.gif will be sent. 
 - - -
 
 ### autoindex
