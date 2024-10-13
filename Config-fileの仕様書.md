@@ -66,29 +66,29 @@ server {
 
 **Default:** 
 
-**Context:**  server location, if in location
+**Context:**  server
 
 - - -
 
 ### client_max_body_size
-**Syntax:** `client_max_body_size size;`
+**Syntax:** `client_max_body_size _size_;`
 
 **Default:** `client_max_body_size 1m;`
 
-**Context:** server location
+**Context:** server
 
 > Sets the maximum allowed size of the client request body. If the size in a request exceeds the configured value, the 413 (Request Entity Too Large) error is returned to the client. Please be aware that browsers cannot correctly display this error. Setting size to 0 disables checking of client request body size.
 
 - - -
 
 ### return
-**Syntax:** `return code [text];`
+**Syntax:** `return _code_ _location_;`
 `return code URL;`
 `return URL;`
 
 **Default:**
 
-**Context:** server location if
+**Context:** location
 
 > Stops processing and returns the specified code to a client. The non-standard code 444 closes a connection without sending a response header. Starting from version 0.8.42, it is possible to specify either a redirect URL (for codes 301, 302, 303, 307, and 308) or the response body text (for other codes). A response body text and redirect URL can contain variables. As a special case, a redirect URL can be specified as a URI local to this server, in which case the full redirect URL is formed according to the request scheme ($scheme) and the [server_name_in_redirect](https://nginx.org/en/docs/http/ngx_http_core_module.html#server_name_in_redirect) and [port_in_redirect](https://nginx.org/en/docs/http/ngx_http_core_module.html#port_in_redirect) directives.
 > In addition, a URL for temporary redirect with the code 302 can be specified as the sole parameter. Such a parameter should start with the “http://”, “https://”, or “$scheme” string. A URL can contain variables.
@@ -96,9 +96,9 @@ server {
 - - -
 
 ### alias
-**Syntax:** `alias path;`
+**Syntax:** `alias _path_;`
 
-**Context** server, location, if in location
+**Context** location
 
 > Sets the root directory for requests.
 
@@ -112,35 +112,46 @@ location /i/ {
 - - -
 
 ### autoindex
-**Syntax:** `autoindex on \| off;`
+**Syntax:** `autoindex on | off;`
 
 **Default:** `autoindex off;`
 
-**Context** server, location
+**Context** location
 
 > Enables or disables the directory listing output.
 
 - - -
 
-### allow
-**Syntax:** `allow address | all;`
+### allowed_methods
+**Syntax:** `allowed_methods _methods_;`
 
-**Default:**
+**Default:** GET
 
-**Context:** limit_expect
+**Context:** location
 
-> Allows access for the specified network or address
+> Configure what methods are allowed to the location GET, POST, DELETE
 
 - - -
 
-### deny
-**Syntax:** `deny address | all;`
+### upload_dir
+**Syntax:** `upload_dir _directory_;`
 
 **Default:**
 
-**Context:** limit_expect
+**Context:** location
 
-> Denies access for the specified network or address
+> Configure where to save uploaded files
+
+- - -
+
+### cgi_extension
+**Syntax:** `cgi_extension _extension_;`
+
+**Default:**
+
+**Context:** location
+
+> Decide what extensions to execute cgi
 
 - - -
 
@@ -157,15 +168,6 @@ location /i/ {
 ### location
 
 > Sets configuration depending on a request URI.
-
-- - -
-
-### limit_except
-**Syntax:** `limit_except method ... { ... }`
-
-**Context:** location
-
-> The method parameter can be one of the following: GET, POST, DELETE.
 
 - - -
 
