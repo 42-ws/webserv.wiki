@@ -95,17 +95,18 @@ server {
 
 - - -
 
-### root
-**Syntax:** `root path;`
-
-**Default:** `root html;`
+### alias
+**Syntax:** `alias path;`
 
 **Context** server, location, if in location
 
 > Sets the root directory for requests.
 
-> The path value can contain variables, except $document_root and $realpath_root. A path to the file is constructed by merely adding a URI to the value of the root directive. If a URI has to be modified, the [alias](https://nginx.org/en/docs/http/ngx_http_core_module.html#alias) directive should be used.
-
+>  Defines a replacement for the specified location. For example, with the following configuration
+    location /i/ {
+        alias /data/w3/images/;
+    }
+on request of “/i/top.gif”, the file /data/w3/images/top.gif will be sent. 
 - - -
 
 ### autoindex
