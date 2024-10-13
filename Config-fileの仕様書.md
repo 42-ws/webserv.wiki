@@ -68,6 +68,8 @@ server {
 
 **Context:**  server
 
+> Defines the URI that will be shown for the specified errors
+
 - - -
 
 ### client_max_body_size
